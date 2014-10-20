@@ -15,3 +15,6 @@ Nonexistent
 $ curl https://api.mojang.com/profiles/minecraft --data "[\"nonexistent10034\"]" -H "Content-Type: application/json"
 []
 ```
+
+
+See [Mojang/AccountsClient - HttpProfileRepository.java](https://github.com/Mojang/AccountsClient/blob/master/src/main/java/com/mojang/api/profiles/HttpProfileRepository.java)
