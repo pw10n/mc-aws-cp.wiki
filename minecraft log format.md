@@ -14,6 +14,13 @@ Server Startup
 
 Server Shutdown
 ```
+[22:47:54] [Server thread/INFO]: Stopping the server
+[22:47:54] [Server thread/INFO]: Stopping server
+[22:47:54] [Server thread/INFO]: Saving players
+[22:47:54] [Server thread/INFO]: Saving worlds
+[22:47:54] [Server thread/INFO]: Saving chunks for level 'cloudcraft'/Overworld
+[22:47:54] [Server thread/INFO]: Saving chunks for level 'cloudcraft'/Nether
+[22:47:54] [Server thread/INFO]: Saving chunks for level 'cloudcraft'/The End
 ```
 
 Login / Logoff
