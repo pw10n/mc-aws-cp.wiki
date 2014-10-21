@@ -1,3 +1,6 @@
+Taken from http://wiki.vg/Rcon
+---
+
 RCON is a protocol introduced in 1.9pre4 for the purpose of remote administration of a server. It's basically a shitty implementation of the Source RCON protocol [http://developer.valvesoftware.com/wiki/Source_RCON_Protocol]
  
 == Server Config ==
@@ -61,5 +64,3 @@ Incoming payload is the output of the command, though many commands return nothi
 
 The output of the command may be split over multiple packets, each containing 4096 bytes (less for the last packet). Each packet contains part of the payload (and the two-byte padding). The last packet sent is the end of the output.
 
-
-See http://wiki.vg/Rcon
