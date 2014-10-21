@@ -1,0 +1,65 @@
+RCON is a protocol introduced in 1.9pre4 for the purpose of remote administration of a server. It's basically a shitty implementation of the Source RCON protocol [http://developer.valvesoftware.com/wiki/Source_RCON_Protocol]
+ 
+== Server Config ==
+
+    enable-rcon=true
+    rcon.password=<your password>
+    rcon.port=<1-65535>
+
+The default port is 25575.
+
+== Packet Format ==
+
+Integers are little-endian, in contrast with the [[Protocol|Beta protocol]].
+
+Responses are sent back with the same Request ID that you send. 
+
+In the event of an auth failure (i.e. your login is incorrect, or you're trying to send commands without first logging in), request ID will be set to <code>-1</code>
+
+{| class="wikitable"
+|-
+! Field name
+! Field Type
+! Notes
+|- 
+| Length
+| int
+| Length of ''remainder'' of packet
+|-
+| Request ID
+| int
+| Client-generated ID
+|-
+| Type
+| int
+| <code>3</code> for login, <code>2</code> to run a command, <code>0</code> for a multi-packet response
+|-
+| Payload
+| byte[]
+| ASCII text
+|-
+| 2-byte pad
+| byte, byte
+| Two null bytes
+|}
+
+== Packets ==
+
+=== 3: Login === 
+
+Outgoing payload: password. 
+
+If the server returns a packet with the same request ID, auth was successful (note: packet type is 2, not 3). If you get an request ID of -1, auth failed (wrong password).
+
+=== 2: Command ===
+
+Outgoing payload should be the command to run, e.g. <code>time set 0</code>
+
+=== 0: Command response ===
+
+Incoming payload is the output of the command, though many commands return nothing, and there's no way of detecting unknown commands.
+
+The output of the command may be split over multiple packets, each containing 4096 bytes (less for the last packet). Each packet contains part of the payload (and the two-byte padding). The last packet sent is the end of the output.
+
+
+See http://wiki.vg/Rcon

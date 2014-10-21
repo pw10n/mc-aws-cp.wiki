@@ -1,1 +1,0 @@
-See http://wiki.vg/Rcon
