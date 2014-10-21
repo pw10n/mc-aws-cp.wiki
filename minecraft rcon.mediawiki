@@ -1,4 +1,10 @@
 ---
+Sample Code
+---
+
+https://github.com/barneygale/MCRcon/blob/master/mcrcon.py
+
+---
 Taken from http://wiki.vg/Rcon
 ---
 
