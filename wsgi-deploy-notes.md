@@ -1,5 +1,6 @@
 App path: /var/www/mc-aws-cp
 
+```
 ubuntu@ip-172-31-38-135:/var/www/mc-aws-cp$ cat /etc/apache2/sites-available/wsgi.conf
 <VirtualHost *:443>
 	SSLEngine on
@@ -24,6 +25,7 @@ ubuntu@ip-172-31-38-135:/var/www/mc-aws-cp$ cat /etc/apache2/sites-available/wsg
 	LogLevel warn
 	CustomLog ${APACHE_LOG_DIR}/wsgi_access.log combined
 </VirtualHost>
+```
 
 ** TODO: Run as different user
 
