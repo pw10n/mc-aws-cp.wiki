@@ -1,0 +1,1 @@
+http://minecraft.gamepedia.com/Tutorials/Ubuntu_startup_script
