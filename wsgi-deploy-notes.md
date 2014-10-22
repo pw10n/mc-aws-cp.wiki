@@ -29,3 +29,5 @@ ubuntu@ip-172-31-38-135:/var/www/mc-aws-cp$ cat /etc/apache2/sites-available/wsg
 
 ** TODO: Run as different user
 
+
+See http://flask.pocoo.org/docs/0.10/deploying/mod_wsgi/
