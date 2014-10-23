@@ -8,3 +8,6 @@ when shutdown is executed, remove the tag
 
 Canceling Shutdown
 http://stackoverflow.com/questions/8920643/cancel-an-already-executing-task-with-celery
+
+Checking that there are workers running 
+http://celery.readthedocs.org/en/latest/userguide/workers.html#inspecting-workers
