@@ -1,4 +1,5 @@
-better way ... http://minecraft.gamepedia.com/Tutorials/Server_startup_script
+### better way ... 
+http://minecraft.gamepedia.com/Tutorials/Server_startup_script
 
 ### less than idea way of doing it...
 
