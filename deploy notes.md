@@ -1,5 +1,11 @@
 App path: /var/www/mc-aws-cp
 
+##Software
+ * apache2
+ * wsgi?
+ * redis
+
+
 ## wsgi configuration
 ```
 ubuntu@ip-172-31-38-135:/var/www/mc-aws-cp$ cat /etc/apache2/sites-available/wsgi.conf
@@ -33,5 +39,5 @@ ubuntu@ip-172-31-38-135:/var/www/mc-aws-cp$ cat /etc/apache2/sites-available/wsg
 See http://flask.pocoo.org/docs/0.10/deploying/mod_wsgi/
 
 
-## Celery / Redis
+## Redis
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis
