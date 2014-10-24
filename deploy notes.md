@@ -2,9 +2,10 @@ App path: /var/www/mc-aws-cp
 
 ##Software
  * apache2
- * wsgi?
+ * wsgi
  * redis
-
+ * celery
+ * mysql?
 
 ## wsgi configuration
 ```
