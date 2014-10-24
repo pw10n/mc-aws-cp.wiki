@@ -1,0 +1,1 @@
+see https://help.ubuntu.com/community/DynamicDNS
