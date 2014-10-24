@@ -42,3 +42,9 @@ See http://flask.pocoo.org/docs/0.10/deploying/mod_wsgi/
 
 ## Redis
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis
+
+
+## Launching Celery (from venv)
+```
+celery -A minecontrol.mycelery.celery worker -l info
+```
