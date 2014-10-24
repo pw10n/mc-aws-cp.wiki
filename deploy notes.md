@@ -6,6 +6,7 @@ App path: /var/www/mc-aws-cp
  * redis
  * celery
  * mysql?
+ * sudo apt-get install python-dev
 
 ## wsgi configuration
 ```
