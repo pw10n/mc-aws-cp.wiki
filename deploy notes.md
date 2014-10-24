@@ -7,6 +7,8 @@ App path: /var/www/mc-aws-cp
  * celery
  * mysql?
  * sudo apt-get install python-dev
+ * sudo apt-get install python-mysqldb
+ * sudo apt-get install libmysqlclient-dev
 
 ## wsgi configuration
 ```
