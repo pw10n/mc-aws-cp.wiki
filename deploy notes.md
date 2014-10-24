@@ -3,7 +3,7 @@ App path: /var/www/mc-aws-cp
 ##Software
  * apache2
  * wsgi
- * redis
+ * redis- `sudo apt-get install redis-server`
  * celery
  * mysql?
  * sudo apt-get install python-dev
