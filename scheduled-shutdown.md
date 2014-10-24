@@ -11,3 +11,6 @@ http://stackoverflow.com/questions/8920643/cancel-an-already-executing-task-with
 
 Checking that there are workers running 
 http://celery.readthedocs.org/en/latest/userguide/workers.html#inspecting-workers
+
+Daemonizing
+http://celery.github.io/celery/cookbook/daemonizing.html
