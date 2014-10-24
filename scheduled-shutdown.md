@@ -13,5 +13,8 @@ Checking that there are workers running
 * http://celery.readthedocs.org/en/latest/userguide/workers.html#inspecting-workers
 * http://stackoverflow.com/questions/14142150/celery-programatically-list-workers
 
+Failure notification
+* https://celery.readthedocs.org/en/3.0/configuration.html#celery-send-task-error-emails
+
 Daemonizing
 * http://celery.github.io/celery/cookbook/daemonizing.html
