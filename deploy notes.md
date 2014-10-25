@@ -51,3 +51,38 @@ https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis
 ```
 celery -A minecontrol.mycelery.celery worker -l info
 ```
+
+## Firewall
+```
+prentice@pw10n:~$ sudo ufw status
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22                         ALLOW       Anywhere
+80                         ALLOW       Anywhere
+443                        ALLOW       Anywhere
+22 (v6)                    ALLOW       Anywhere (v6)
+80 (v6)                    ALLOW       Anywhere (v6)
+443 (v6)                   ALLOW       Anywhere (v6)
+```
+
+## Celery Worker
+```
+prentice@pw10n:~$ cat /etc/init/minecontrol-celery-worker.conf 
+# celery workers for minecontrol
+start on runlevel [2345]
+stop on runlevel [^2345]
+
+chdir /var/www/mc-aws-cp
+setuid minecontrol
+setgid minecontrol
+
+respawn
+respawn limit 20 5
+
+script
+	. .env/bin/activate
+	celery -A minecontrol.mycelery.celery worker -l info
+end script
+```
