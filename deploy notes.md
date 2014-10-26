@@ -103,23 +103,3 @@ To                         Action      From
 80 (v6)                    ALLOW       Anywhere (v6)
 443 (v6)                   ALLOW       Anywhere (v6)
 ```
-
-## Celery Worker
-```
-prentice@pw10n:~$ cat /etc/init/minecontrol-celery-worker.conf 
-# celery workers for minecontrol
-start on runlevel [2345]
-stop on runlevel [^2345]
-
-chdir /var/www/mc-aws-cp
-setuid minecontrol
-setgid minecontrol
-
-respawn
-respawn limit 20 5
-
-script
-	. .env/bin/activate
-	celery -A minecontrol.mycelery.celery worker -l info
-end script
-```
