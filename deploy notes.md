@@ -10,38 +10,75 @@ App path: /var/www/mc-aws-cp
  * sudo apt-get install python-mysqldb
  * sudo apt-get install libmysqlclient-dev
 
-## wsgi configuration
+## nginx configuration
 ```
-ubuntu@ip-172-31-38-135:/var/www/mc-aws-cp$ cat /etc/apache2/sites-available/wsgi.conf
-<VirtualHost *:443>
-	SSLEngine on
-	SSLProtocol all -SSLv2 -SSLv3
-	SSLCipherSuite ALL:!ADH:!EXPORT:!SSLv2:RC4+RSA:+HIGH:+MEDIUM:!LOW
-	ServerName xxx.yyy.co
-	#ServerAdmin admin@mywebsite.com
-	WSGIScriptAlias / /var/www/mc-aws-cp/minecontrol.wsgi
-	<Directory /var/www/mc-aws-cp/minecontrol/>
-		Order allow,deny
-		Allow from all
-	</Directory>
-	Alias /static /var/www/mc-aws-cp/minecontrol/static
-	<Directory /var/www/mc-aws-cp/minecontrol/static/>
-		Order allow,deny
-		Allow from all
-	</Directory>
-	SSLCertificateFile /data/ssl/server.crt
-	SSLCertificateKeyFile /data/ssl/server.key
-	SSLCertificateChainFile /data/ssl/sub.class1.server.ca.pem
-	ErrorLog ${APACHE_LOG_DIR}/wsgi_error.log
-	LogLevel warn
-	CustomLog ${APACHE_LOG_DIR}/wsgi_access.log combined
-</VirtualHost>
+prentice@s1:~$ cat /etc/nginx/sites-enabled/minecontrol 
+
+upstream minecontrol {
+	server unix://tmp/minecontrol.sock;
+}
+
+server {
+	listen 443 ssl;
+#	server_name .minecontrol.us;
+
+	ssl on;
+	ssl_certificate /srv/ssl/server.crt;
+	ssl_certificate_key /srv/ssl/server.key;
+
+	ssl_session_timeout 5m;
+
+	access_log /var/log/nginx/minecontrol_access.log;
+	error_log /var/log/nginx/minecontrol_error.log;
+
+	ssl_protocols               TLSv1 TLSv1.1 TLSv1.2;
+	ssl_ciphers                 EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:EECDH+RC4:RSA+RC4:!MD5;
+	ssl_prefer_server_ciphers   on;
+
+#	ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+#	ssl_ciphers "HIGH:!aNULL:!MD5 or HIGH:!aNULL:!MD5:!3DES";
+#	ssl_prefer_server_ciphers on;
+
+	location / {
+		uwsgi_pass minecontrol;
+		include /srv/mc-aws-cp/uwsgi_params;
+	}
+}
 ```
 
-** TODO: Run as different user
+## upstart scripts
+```
+prentice@s1:~$ cat /etc/init/minecontrol.conf 
+start on runlevel [2345]
+stop on runlevel [^2345]
+ 
+setuid minecontrol 
+setgid minecontrol 
 
-See http://flask.pocoo.org/docs/0.10/deploying/mod_wsgi/
+respawn
+respawn limit 20 5
+ 
+exec /usr/local/bin/uwsgi --master -s /tmp/minecontrol.sock --pythonpath "/srv/mc-aws-cp" --file "/srv/mc-aws-cp/minecontrol" --callable app --module minecontrol --processes 4 -H "/srv/mc-aws-cp/.env" --enable-threads --uid minecontrol --gid minecontrol --chmod-socket=664 
+```
 
+```
+prentice@s1:~$ cat /etc/init/minecontrol-celery-worker.conf 
+# celery workers for minecontrol
+start on runlevel [2345]
+stop on runlevel [^2345]
+
+chdir /srv/mc-aws-cp
+setuid minecontrol 
+setgid minecontrol 
+
+respawn
+respawn limit 20 5
+
+script
+	. .env/bin/activate
+	exec celery -A minecontrol.mycelery.celery worker -l info --logfile="/srv/log/celery-%n.log"
+end script
+```
 
 ## Redis
 https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis
