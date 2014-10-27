@@ -1,4 +1,6 @@
-App path: /var/www/mc-aws-cp
+App path: /srv/mc-aws-cp
+DB path: /srv/db
+Log path: /srv/log
 
 ##Software
  * git - `sudo apt-get install git`
