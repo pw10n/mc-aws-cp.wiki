@@ -1,6 +1,6 @@
-App path: /srv/mc-aws-cp
-DB path: /srv/db
-Log path: /srv/log
+* App path: /srv/mc-aws-cp
+* DB path: /srv/db
+* Log path: /srv/log
 
 ##Software
  * git - `sudo apt-get install git`
