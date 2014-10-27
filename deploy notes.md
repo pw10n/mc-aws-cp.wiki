@@ -104,3 +104,33 @@ To                         Action      From
 80 (v6)                    ALLOW       Anywhere (v6)
 443 (v6)                   ALLOW       Anywhere (v6)
 ```
+
+## uwsgi build
+```
+    ################# uWSGI configuration #################
+    
+    pcre = False
+    kernel = Linux
+    malloc = libc
+    execinfo = False
+    ifaddrs = True
+    ssl = False
+    zlib = False
+    locking = pthread_mutex
+    plugin_dir = .
+    timer = timerfd
+    yaml = embedded
+    json = False
+    filemonitor = inotify
+    routing = False
+    debug = False
+    capabilities = False
+    xml = expat
+    event = epoll
+    
+    ############## end of uWSGI configuration #############
+    total build time: 46 seconds
+    *** uWSGI is ready, launch it with /usr/local/bin/uwsgi ***
+    
+Successfully installed uwsgi
+```
