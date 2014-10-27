@@ -106,17 +106,15 @@ celery -A minecontrol.mycelery.celery worker -l info
 
 ## Firewall
 ```
-prentice@pw10n:~$ sudo ufw status
+root@s2:/srv/log# ufw status numbered
 Status: active
 
-To                         Action      From
---                         ------      ----
-22                         ALLOW       Anywhere
-80                         ALLOW       Anywhere
-443                        ALLOW       Anywhere
-22 (v6)                    ALLOW       Anywhere (v6)
-80 (v6)                    ALLOW       Anywhere (v6)
-443 (v6)                   ALLOW       Anywhere (v6)
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22                         ALLOW IN    Anywhere
+[ 2] 443                        ALLOW IN    Anywhere
+[ 3] 22 (v6)                    ALLOW IN    Anywhere (v6)
+[ 4] 443 (v6)                   ALLOW IN    Anywhere (v6)
 ```
 
 ## uwsgi build
