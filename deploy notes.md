@@ -160,3 +160,6 @@ openssl rsa -in server.key.org -out server.key
 
 openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
 ```
+
+## Migrating data
+http://stackoverflow.com/questions/2359205/copying-data-from-one-sqlite-db-to-another
