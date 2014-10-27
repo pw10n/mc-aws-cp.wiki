@@ -165,6 +165,6 @@ openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
 ```
 ATTACH 'old.db' AS OLD;
 ATTACH 'new.db' AS NEW;
-INSERT INTO NEW SELECT * FROM OLD.TABLE;
+INSERT INTO NEW.User SELECT * FROM OLD.User;
 ```
 http://stackoverflow.com/questions/2359205/copying-data-from-one-sqlite-db-to-another
