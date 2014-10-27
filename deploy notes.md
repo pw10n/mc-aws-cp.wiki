@@ -168,3 +168,11 @@ ATTACH 'new.db' AS NEW;
 INSERT INTO NEW.User SELECT * FROM OLD.User;
 ```
 http://stackoverflow.com/questions/2359205/copying-data-from-one-sqlite-db-to-another
+
+## Configure boto
+```
+prentice@s1:/srv$ cat /etc/boto.cfg
+[Credentials]
+aws_access_key_id = 
+aws_secret_access_key = 
+```
