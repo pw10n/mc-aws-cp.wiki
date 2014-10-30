@@ -6,3 +6,5 @@ Via: http://minecraft.gamepedia.com/Statistics
 
 Source: https://bugs.mojang.com/browse/MC-29522?focusedCommentId=153354&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-153354
 
+See: http://minecraft.gamepedia.com/Tick
+
