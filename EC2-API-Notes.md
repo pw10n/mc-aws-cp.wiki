@@ -49,3 +49,5 @@
  'virtualization_type': u'hvm',
  'vpc_id': u'vpc-175e8b72'}
 ```
+
+See [http://boto.readthedocs.org/en/latest/ref/ec2.html#module-boto.ec2.instance]
