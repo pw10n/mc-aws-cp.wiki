@@ -227,7 +227,7 @@ S20cloudcraft  S20screen-cleanup  S45landscape-client  S70pppd-dns   S99ondemand
 ubuntu@ip-172-31-41-117:/etc/rc2.d$ sudo mv S20cloudcraft S99cloudcraft
 ```
 
-### less than idea way of doing it...
+### less than ideal way of doing it...
 
 see http://minecraft.gamepedia.com/Tutorials/Ubuntu_startup_script
 Upstart: http://upstart.ubuntu.com/cookbook/#startup
